@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DRAR CARS • Street Legends</title>
+  <meta name="description" content="DRAR CARS — custom builds, tracks, planes, and pure speed." />
+  <link rel="icon" href="DRAR CARS Logo on Speedway copy.png">
+  <style>
+    :root{ --glass:rgba(255,255,255,.06); --line:rgba(255,255,255,.14); --text:#e5e7eb; --accent:#60a5fa; }
+    *{box-sizing:border-box}
+    body { margin:0; font-family:Arial, sans-serif; color:var(--text);
+      background:
+        linear-gradient(rgba(5,10,25,.65), rgba(5,10,25,.65)),
+        url('360_F_129274593_GfTBskEDG3KnLzEaL8DquvbS1cv5mWct.jpg') no-repeat center center fixed;
+      background-size:cover; }
+    header { background:rgba(0,0,0,0.45); padding:20px; text-align:center; border-bottom:1px solid var(--line); }
+    header img { height:60px; }
+    nav { display:flex; justify-content:center; gap:20px; margin-top:10px; flex-wrap:wrap }
+    nav a { color:#fff; text-decoration:none; font-weight:bold; padding:8px 12px; border-radius:8px; background:rgba(0,0,0,0.5); border:1px solid var(--line); }
+    nav a:hover { background:rgba(255,255,255,0.18); }
+    main{max-width:1100px; margin:0 auto; padding:20px}
+    section { padding:24px; background:rgba(0,0,0,0.45); margin:20px 0; border-radius:12px; border:1px solid var(--line) }
+    h2 { margin:0 0 8px; }
+    .btn { background:var(--accent); color:#081225; padding:10px 14px; border:none; border-radius:12px; font-weight:700; cursor:pointer; margin:6px; }
+    .grid-planes{ display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:10px }
+    .plane-card{ background:var(--glass); border:1px solid var(--line); border-radius:12px; padding:10px; text-align:center }
+    @media (max-width:900px){ .grid-planes{grid-template-columns:repeat(3,1fr)} }
+    @media (max-width:600px){ .grid-planes{grid-template-columns:repeat(2,1fr)} }
+
+    /* Modal & Fly mode */
+    .modal { position:fixed; inset:0; display:none; place-items:center; background:rgba(0,0,0,.7); z-index:95; }
+    .modal.open { display:grid; }
+    .modal-card { width:min(1000px,94vw); height:min(680px,86vh); background:#0f172a; border-radius:18px; overflow:hidden; display:grid; grid-template-rows:48px 1fr }
+    .modal-bar { display:flex; justify-content:space-between; align-items:center; padding:8px 12px; background:#111a2a; border-bottom:1px solid var(--line) }
+    .modal-bar h3 { margin:0; font-size:14px; letter-spacing:.06em }
+    .close-btn, .small-btn { background:transparent; color:var(--text); border:1px solid var(--line); border-radius:10px; padding:6px 10px; cursor:pointer }
+    .small-btn{ margin-left:6px }
+    #planeCanvas{ width:100%; height:100%; display:block; background:#000 }
+    /* HUD */
+    .hud{position:absolute; left:10px; bottom:10px; display:flex; align-items:center; gap:10px}
+    .meter{height:10px; width:160px; background:rgba(255,255,255,.15); border-radius:6px; overflow:hidden; border:1px solid var(--line)}
+    .meter>i{display:block; height:100%; width:0}
+  </style>
+</head>
+<body>
+  <header>
+    <img src="DRAR CARS Logo on Speedway copy.png" alt="DRAR CARS Logo" />
+    <h1>DRAR CARS</h1>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#planes">Planes</a>
+      <a href="#tracks">Tracks</a>
+      <a href="#builds">Builds</a>
+      <a href="#contact">Contact</a>
+      <a href="https://yapdru.github.io/BetterbotSUPER/" target="_blank" rel="noopener">BetterBot</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="about">
+      <h2>About Us</h2>
+      <p>Welcome to our car blog! We’re delighted to have you join us on this exciting journey through the captivating world of automobiles. Here, we celebrate everything from the latest innovations in electric vehicles to classic cars that have stood the test of time. Our goal is to create a community for car enthusiasts and casual readers alike, where you can find insightful articles, tips, and reviews that cater to every interest level.</p>
+    </section>
+
+    <section id="planes">
+      <h2>Paper Planes</h2>
+      <p>Click a plane to fly it. <strong>Desktop:</strong> ← → ↑. <strong>Phone:</strong> on-screen controls coming next.</p>
+      <div class="grid-planes">
+        <div class="plane-card"><h3>BO</h3><button class="btn" onclick="openPlane('BO')">Fly</button></div>
+        <div class="plane-card"><h3>Glider 360</h3><button class="btn" onclick="openPlane('Glider 360')">Fly</button></div>
+        <div class="plane-card"><h3>Doodle</h3><button class="btn" onclick="openPlane('Doodle')">Fly</button></div>
+        <div class="plane-card"><h3>Zinc+ Marathi</h3><button class="btn" onclick="openPlane('Zinc+ Marathi Edition')">Fly</button></div>
+        <div class="plane-card"><h3>Falcon</h3><button class="btn" onclick="openPlane('Falcon')">Fly</button></div>
+        <div class="plane-card"><h3>Arrow Pro</h3><button class="btn" onclick="openPlane('Arrow Pro')">Fly</button></div>
+        <div class="plane-card"><h3>Sky Fox</h3><button class="btn" onclick="openPlane('Sky Fox')">Fly</button></div>
+        <div class="plane-card"><h3>Thunder Wing</h3><button class="btn" onclick="openPlane('Thunder Wing')">Fly</button></div>
+        <div class="plane-card"><h3>Mirage</h3><button class="btn" onclick="openPlane('Mirage')">Fly</button></div>
+        <div class="plane-card"><h3>Comet</h3><button class="btn" onclick="openPlane('Comet')">Fly</button></div>
+      </div>
+    </section>
+
+    <section id="tracks">
+      <h2>Tracks</h2>
+      <p>Race on thrilling tracks inspired by real-world legends and fantasy circuits. More details coming soon.</p>
+    </section>
+
+    <section id="builds">
+      <h2>Builds</h2>
+      <p>Check out community car builds and mods. Showcase your creativity!</p>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>Questions? Feedback? Reach out to us anytime.</p>
+      <a class="btn" href="https://yapdru.github.io/BetterbotSUPER/" target="_blank" rel="noopener">Chat with BetterBot</a>
+    </section>
+  </main>
+
+  <!-- Fly Mode Modal -->
+  <div id="planeModal" class="modal" onclick="if(event.target===this) closePlane()">
+    <div class="modal-card">
+      <div class="modal-bar">
+        <h3 id="planeTitle">Fly Mode</h3>
+        <div>
+          <button id="camBtn" class="small-btn" onclick="toggleCam()">Back Cam</button>
+          <button class="close-btn" onclick="closePlane()">✕</button>
+        </div>
+      </div>
+      <div style="position:relative">
+        <canvas id="planeCanvas"></canvas>
+        <div class="hud"><span>Speed</span><div class="meter"><i id="spd"></i></div><span>Lift</span><div class="meter"><i id="lft"></i></div></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ===== Fly mode (single-file, no external pages) =====
+    const planeModal=document.getElementById('planeModal');
+    const planeTitle=document.getElementById('planeTitle');
+    const canvas=document.getElementById('planeCanvas');
+    const ctx=canvas.getContext('2d');
+    const spdBar=document.getElementById('spd');
+    const lftBar=document.getElementById('lft');
+
+    function fit(){ const dpr=window.devicePixelRatio||1; canvas.width=canvas.clientWidth*dpr; canvas.height=canvas.clientHeight*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);} window.addEventListener('resize',fit);
+
+    const bgImg=new Image();
+    bgImg.src='360_F_129274593_GfTBskEDG3KnLzEaL8DquvbS1cv5mWct.jpg';
+    let bgReady=false; bgImg.onload=()=>{bgReady=true};
+
+    const keys={left:0,right:0,up:0};
+    window.addEventListener('keydown',e=>{ if(!planeModal.classList.contains('open'))return; if(e.key==='ArrowLeft')keys.left=1; if(e.key==='ArrowRight')keys.right=1; if(e.key==='ArrowUp')keys.up=1; if(e.key==='Escape')closePlane(); });
+    window.addEventListener('keyup',e=>{ if(e.key==='ArrowLeft')keys.left=0; if(e.key==='ArrowRight')keys.right=0; if(e.key==='ArrowUp')keys.up=0; });
+
+    const profiles={
+      'BO':{speed:0.25,lift:0.28,wobble:0.10,color:'#a5b4fc'},
+      'Glider 360':{speed:0.18,lift:0.12,wobble:1.80,color:'#7dd3fc',glide:true},
+      'Doodle':{speed:0.22,lift:0.18,wobble:2.40,color:'#60a5fa'},
+      'Zinc+ Marathi Edition':{speed:0.20,lift:0.16,wobble:0.70,color:'#fbbf24'},
+      'Falcon':{speed:0.30,lift:0.22,wobble:0.40,color:'#94a3b8'},
+      'Arrow Pro':{speed:0.35,lift:0.12,wobble:0.20,color:'#a78bfa'},
+      'Sky Fox':{speed:0.26,lift:0.20,wobble:1.10,color:'#f472b6'},
+      'Thunder Wing':{speed:0.20,lift:0.10,wobble:0.10,color:'#fb7185',heavy:true},
+      'Mirage':{speed:0.17,lift:0.08,wobble:0.05,color:'#34d399',glide:true},
+      'Comet':{speed:0.40,lift:0.25,wobble:0.30,color:'#f59e0b',boost:true}
+    };
+
+    let animId=null, backCam=false, current='BO';
+    const ctrl={x:200,y:180,vx:4,vy:0};
+    function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+
+    function openPlane(name){ current=name||'BO'; planeTitle.textContent='Fly Mode — '+current; planeModal.classList.add('open'); fit(); start(); }
+    function closePlane(){ planeModal.classList.remove('open'); cancelAnimationFrame(animId); }
+    function toggleCam(){ backCam=!backCam; document.getElementById('camBtn').textContent = backCam? 'Front Cam' : 'Back Cam'; }
+
+    function start(){ ctrl.x=canvas.clientWidth*0.25; ctrl.y=canvas.clientHeight*0.45; ctrl.vx=4; ctrl.vy=0; let t=0, bgX=0; const p=profiles[current];
+      function bg(){ const W=canvas.width, H=canvas.height; if(bgReady){ const speed=ctrl.vx*0.4; const ox=(t*speed)%W; ctx.drawImage(bgImg,-ox,0,W,H); ctx.drawImage(bgImg,-ox+W,0,W,H);} else { ctx.fillStyle='#0b1540'; ctx.fillRect(0,0,W,H);} const g=ctx.createLinearGradient(0,H*0.6,0,H); g.addColorStop(0,'rgba(11,16,34,0)'); g.addColorStop(1,'rgba(11,16,34,0.5)'); ctx.fillStyle=g; ctx.fillRect(0,0,W,H); }
+      function drawSide(x,y){ ctx.save(); ctx.translate(x,y); ctx.scale(1.2,1.2); ctx.fillStyle=p.color; ctx.strokeStyle='rgba(0,0,0,.5)'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(-60,0); ctx.lineTo(0,-20); ctx.lineTo(-8,0); ctx.lineTo(80,0); ctx.lineTo(-8,0); ctx.lineTo(0,20); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore(); }
+      function drawBack(x,y){ const tilt=clamp((ctrl.vx)/20,-0.3,0.3); ctx.save(); ctx.translate(x,y); ctx.rotate(tilt); ctx.fillStyle=p.color; ctx.strokeStyle='rgba(0,0,0,.5)'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(-40,20); ctx.lineTo(0,-30); ctx.lineTo(40,20); ctx.closePath(); ctx.fill(); ctx.stroke(); if(p.boost && keys.up){ ctx.fillStyle='rgba(255,180,0,0.7)'; ctx.beginPath(); ctx.ellipse(0,28,10,18,0,0,Math.PI*2); ctx.fill(); } ctx.restore(); }
+      function loop(){ bg(); ctrl.vx=clamp(ctrl.vx+(keys.right-keys.left)*p.speed + (p.boost&&keys.up?0.12:0), -8, 10); ctrl.vy=clamp(ctrl.vy-keys.up*p.lift + Math.sin(t/20)*(p.wobble||0)*0.2, -5, 5); if(p.heavy){ ctrl.vx*=0.99; ctrl.vy*=0.985; } if(p.glide){ ctrl.vy*=0.97; } ctrl.vx*=0.992; ctrl.vy*=0.992; ctrl.x+=ctrl.vx; ctrl.y+=ctrl.vy; ctrl.x=clamp(ctrl.x,-80,canvas.clientWidth+80); ctrl.y=clamp(ctrl.y,40,canvas.clientHeight*0.72); spdBar.style.width = Math.min(1,Math.abs(ctrl.vx)/10)*160+'px'; lftBar.style.width = Math.min(1,(keys.up?1:0.2))*160+'px'; if(backCam) drawBack(ctrl.x,ctrl.y); else drawSide(ctrl.x,ctrl.y); t+=1; animId=requestAnimationFrame(loop);} loop(); }
+  </script>
+</body>
+</html>
